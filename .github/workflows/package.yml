@@ -627,10 +627,14 @@ jobs:
              && PATH=/usr/bin SECURE_WRAP_ALLOW_NETWORK=yes \
                 secure_wrap debian/rules vendor-tarball)
             mv vendor.tmp/*.orig-vendor.tar.xz .
+            # The tarball should not have anything outside vendor/
+            ! tar tJf *.orig-vendor.tar.xz --exclude vendor | grep .
             echo ' '
             echo 'SHA-256 sum:'
             sha256sum *.orig-vendor.tar.xz
             echo generated=true >> $GITHUB_OUTPUT
+            # The vendored source is now part of the source package
+            tar xJf *.orig-vendor.tar.xz -C $srcpkg_dir
           else
             echo 'Vendoring is not applicable to this package.'
           fi
