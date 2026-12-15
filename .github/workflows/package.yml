@@ -868,18 +868,6 @@ jobs:
 
       - name: Update APT config
         run: |
-          # Remove backports suite, and multiverse/restricted components
-          perl -pi \
-            -e 'BEGIN { $comps = qr/(multiverse|restricted)/; }' \
-            -e 'if (/^deb/) {' \
-            -e '  if (/ \w+-backports /) { s/^/#xd#/; next; }' \
-            -e '  if (/ main\b/) { s/ $comps\b//g; }' \
-            -e '  else { s/^/#xd#/ if / $comps\b/; }' \
-            -e '}' \
-            -e 's/ \w+-backports\b//g if /^Suites:/;' \
-            -e 's/ $comps\b//g if /^Components:/;' \
-            /etc/apt/sources.list \
-            /etc/apt/sources.list.d/ubuntu.sources
           # Don't use the official Ubuntu package servers
           perl -pi \
             -e '/^(deb|URIs:)/ or next;' \
