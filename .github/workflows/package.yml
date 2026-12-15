@@ -24,7 +24,7 @@ on:
         default: 30
       ppa:
         type: choice
-        options: [no-upload, apps, play, deps, test]
+        options: [no-upload, apps, play, aiml, deps, test]
         # Note: A default value is needed for REST API calls
         default: no-upload
         description: Upload to this XtraDeb PPA
@@ -120,7 +120,7 @@ jobs:
             -e '$| = 1; $c = qr/[a-z]{2,12}/; $s = qr/ {1,2}/; $ver = qr/[1-9]\d?/;' \
             -e 'sub chk($$$) { ($v, $r, $w) = @_; $ENV{$v} =~ /^($r)$/ and print "$v: OK\n" or die "error: invalid $w\n"; }' \
             -e 'chk("ARG_MAX_TIME", qr/\d{1,4}/, "max time");' \
-            -e 'chk("ARG_PPA", qr/(no-upload|apps|play|deps|test)/, "PPA");' \
+            -e 'chk("ARG_PPA", qr/(no-upload|apps|play|aiml|deps|test)/, "PPA");' \
             -e 'chk("ARG_SOURCE_HASH", qr/(sha256:[0-9a-f]{64})?/, "source hash");' \
             -e 'chk("ARG_SUBSET_RELEASE", qr/($c($s$c)*|NO_VERSION_CHECK)?/, "subset of releases");' \
             -e 'chk("ARG_SUBSET_RELEASE", qr/.{,64}/, "subset of releases");' \

@@ -17,6 +17,9 @@ incoming = ~xtradeb/ubuntu/apps/
 [xtradeb-play]
 incoming = ~xtradeb/ubuntu/play/
 
+[xtradeb-aiml]
+incoming = ~xtradeb/ubuntu/aiml/
+
 [xtradeb-deps]
 incoming = ~xtradeb/ubuntu/deps/
 

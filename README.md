@@ -10,7 +10,7 @@ This repository contains GitHub-based tooling used to maintain the [XtraDeb](htt
 | ---------------------- | ----------- |
 | `source` | URL to a Debian source package `.dsc` file, or `.git` repository. Note that only a small set of URLs are accepted. |
 | `max-time` | Maximum amount of time, in minutes, to spend in the test build. If the test build is still running when time runs out, it will be considered to have passed successfully. |
-| `ppa` | Which XtraDeb PPA (**apps**, **play**, **deps**, **test**) to upload to, or **no-upload** for none. |
+| `ppa` | Which XtraDeb PPA (**apps**, **play**, **aiml**, **deps**, **test**) to upload to, or **no-upload** for none. |
 | `source-hash` | Optional SHA-256 hash of the `.dsc` file, specified as `sha256:abcd...7890`. If the source-package signature cannot be verified, then this hash will be required to proceed. |
 | `subset-release` | A space-separated list of codenames (e.g. `jammy noble`) for which the package should be built. If unspecified, then try to build for all active releases that lack an official package with the same or newer upstream version. Alternately, specifying `NO_VERSION_CHECK` builds for releases regardless of what versions are already available. Note: The set of releases targeted may be further reduced by the package conversion script. |
 | `xd-convert-rev` | Git revision of [xtradeb-convert](https://bitbucket.org/xtradeb/xtradeb-convert) to use for the conversion. (Some special values are allowed here.) |
@@ -24,7 +24,7 @@ This repository contains GitHub-based tooling used to maintain the [XtraDeb](htt
 | Input (parameter name) | Description |
 | ---------------------- | ----------- |
 | `action` | Either **retry** (restart any builds that have failed in a transient manner), or **copy** (copy a package, including binaries, from one release to another). |
-| `ppa` | Which XtraDeb PPA (**apps**, **play**, **deps**, **test**) to operate on. |
+| `ppa` | Which XtraDeb PPA (**apps**, **play**, **aiml**, **deps**, **test**) to operate on. |
 | `package` | Name of source package to operate on. |
 | `orig-release` | (**copy** only) Release from which the package should be copied, specified as a codename (e.g. `jammy`). If the name is prefixed with `primary-`, e.g. `primary-jammy`, then the package will be copied from the primary Ubuntu archive. |
 | `dest-release` | (**copy** only) Release to which the package should be copied, specified as a codename (e.g. `noble`). |
