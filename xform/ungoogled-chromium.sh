@@ -4,6 +4,8 @@
 # Requires-System-Setup: yes
 #
 
+timeout=60m
+
 set -eu
 
 top_dir=$(cd $(dirname $0) && cd .. && pwd)
@@ -78,21 +80,40 @@ then
 fi
 
 ##
-section 'Get ungoogled-chromium Git tree'
+section 'Get ungoogled-chromium(-extended) Git tree'
 ## (source patches and scripts)
 ##
 
+uc_repo=
+uc_test_tag=${uc_tag:-$orig_version-1}
+for uc_repo_test_url in \
+	https://github.com/ungoogled-software/ungoogled-chromium/raw/refs/tags/$uc_test_tag/revision.txt \
+	https://salsa.debian.org/chromium-team/ungoogled-chromium-extended/-/raw/$uc_test_tag/revision.txt
+do
+	if wget -O /dev/null -q $uc_repo_test_url
+	then
+		uc_repo=$(echo $uc_repo_test_url | cut -d/ -f1-5).git
+		break
+	fi
+done
+
+test -n "$uc_repo" \
+|| error "Cannot find a repository with the \"$uc_test_tag\" tag"
+
 test -d ungoogled-chromium \
-|| run_cmd git clone --depth=50 https://github.com/ungoogled-software/ungoogled-chromium.git
+|| run_cmd git clone --depth=50 $uc_repo ungoogled-chromium
+
+check_git=
 
 if [ -n "$uc_tag" ]
 then
 	git -C ungoogled-chromium show "$uc_tag" -- >/dev/null
-	check_git=
 else
 	uc_tag=$(git -C ungoogled-chromium tag --list --sort=version:refname "$orig_version-*" | tail -n1)
 	test -n "$uc_tag" || error "Cannot find matching tag for $orig_version"
-	check_git=check-git
+
+	# Only do the strict Git check in the primary u-c repo
+	[[ $uc_repo != */ungoogled-software/* ]] || check_git=check-git
 fi
 
 uc_subtag=${uc_tag##*-}
@@ -133,7 +154,7 @@ mkdir  inner-work
 
 SECURE_WRAP_RW_DIRS=$base_dir/inner-work
 
-(cd inner-work && secure_wrap make -f ../ungoogled-chromium-debian/convert/Makefile \
+(cd inner-work && secure_wrap timeout -k 30s -v $timeout make -f ../ungoogled-chromium-debian/convert/Makefile \
 	$check_git source-package \
 	VERSION=$orig_version \
 	ORIG_SOURCE=../source/$chromium_dir \
