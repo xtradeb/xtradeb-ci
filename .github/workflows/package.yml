@@ -676,7 +676,7 @@ jobs:
           PACKAGE: ${{steps.info.outputs.package}}
           VERSION: ${{steps.info.outputs.version}}
           VENDOR_GENERATED: ${{steps.vendor.outputs.generated}}
-          XTRADEB_NON_PRODUCTION: ${{(inputs.ppa == 'no-upload' || inputs.ppa == 'test') && 't'}}
+          XTRADEB_NON_PRODUCTION: ${{(inputs.ppa == 'no-upload' || inputs.ppa == 'test') && 't' || ''}}
         run: |
           exec 2>&1
           . misc/functions.sh
@@ -709,7 +709,7 @@ jobs:
             case $ret in
               0)
               echo ' '
-              if grep -v '^\s*#' $srcpkg_dir/debian/patches/series | grep -q '\S'
+              if grep -v '^\s*#' $srcpkg_dir/debian/patches/series 2>/dev/null | grep -q '\S'
               then
                 # Verify that the patch series applies
                 (set -x; cd $srcpkg_dir && QUILT_PATCHES=debian/patches quilt push -aq --fuzz=0 && quilt pop -afq)
